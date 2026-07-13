@@ -24,7 +24,15 @@ html.blurcast-active #blurcast-hud .blurcast-hud__close {
   outline-offset: 2px !important;
   border-radius: 4px !important;
   box-shadow: 0 0 0 6px rgba(79, 131, 255, 0.16) !important;
-  transition: box-shadow 120ms ease, outline-color 120ms ease !important;
+
+  /* The outline alone is not enough. On a <tr> in a border-collapse table, Chrome
+     paints it as two loose horizontal rules rather than a box — and table rows are
+     one of the most common things people blur. The tint reads as "this is the
+     target" on every element type, so it carries the preview when the outline
+     can't. */
+  background-color: rgba(79, 131, 255, 0.12) !important;
+
+  transition: box-shadow 120ms ease, background-color 120ms ease !important;
 }
 
 /* ─── Blurred content ────────────────────────────────────────────────────────── */
