@@ -3,11 +3,11 @@
   "version": "0.2.0",
   "private": true,
   "description": "Chrome extension that blurs anything on a page with a click. Built for screen shares, demos and recordings.",
-  "homepage": "https://github.com/jamesakpan/blurcast",
-  "bugs": "https://github.com/jamesakpan/blurcast/issues",
+  "homepage": "https://github.com/codiejay/blurcast",
+  "bugs": "https://github.com/codiejay/blurcast/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jamesakpan/blurcast.git"
+    "url": "git+https://github.com/codiejay/blurcast.git"
   },
   "license": "MIT",
   "author": "James Akpan",

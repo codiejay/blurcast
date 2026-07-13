@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f83ff.svg)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-4f83ff.svg)](manifest.json)
-[![CI](https://github.com/jamesakpan/blurcast/actions/workflows/ci.yml/badge.svg)](https://github.com/jamesakpan/blurcast/actions/workflows/ci.yml)
+[![CI](https://github.com/codiejay/blurcast/actions/workflows/ci.yml/badge.svg)](https://github.com/codiejay/blurcast/actions/workflows/ci.yml)
 
 </div>
 
@@ -44,7 +44,7 @@ leaves your blurs in place.
 
 BlurCast isn't on the Chrome Web Store yet. To run it from source:
 
-1. Clone the repo: `git clone https://github.com/jamesakpan/blurcast.git`
+1. Clone the repo: `git clone https://github.com/codiejay/blurcast.git`
 2. Open `chrome://extensions` and switch on **Developer mode** (top right).
 3. Click **Load unpacked** and select the cloned folder.
 4. Pin BlurCast to your toolbar so you can reach it mid-call.
@@ -110,7 +110,7 @@ Worth being straight about these:
 
 Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for how to run and
 test it locally. Good first issues are tagged
-[`good first issue`](https://github.com/jamesakpan/blurcast/labels/good%20first%20issue).
+[`good first issue`](https://github.com/codiejay/blurcast/labels/good%20first%20issue).
 
 ## License
 

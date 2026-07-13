@@ -58,4 +58,4 @@ First public, open-source release.
 - `scripts/validate.mjs` now fails the build if any shipped file contains a network call,
   holding the code to the "sends nothing, anywhere" promise in `PRIVACY.md`.
 
-[0.2.0]: https://github.com/jamesakpan/blurcast/releases/tag/v0.2.0
+[0.2.0]: https://github.com/codiejay/blurcast/releases/tag/v0.2.0

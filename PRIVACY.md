@@ -55,4 +55,4 @@ commit will be visible in the repository's history.
 
 ## Contact
 
-Open an issue at https://github.com/jamesakpan/blurcast/issues
+Open an issue at https://github.com/codiejay/blurcast/issues
