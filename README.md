@@ -1,6 +1,20 @@
+<div align="center">
+
+<img src="icons/icon-128.png" width="88" height="88" alt="BlurCast">
+
 # BlurCast
 
-Blur anything on a page with a click. For when you're about to share your screen and the dashboard is full of real numbers.
+**Blur anything on a page with a click.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-4f83ff.svg)](LICENSE)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-4f83ff.svg)](manifest.json)
+[![CI](https://github.com/codiejay/blurcast/actions/workflows/ci.yml/badge.svg)](https://github.com/codiejay/blurcast/actions/workflows/ci.yml)
+
+</div>
+
+---
+
+For when you're about to share your screen and the dashboard is full of real numbers.
 
 ![BlurCast blurring balances and transaction amounts on a dashboard](docs/screenshot-picker.png)
 
