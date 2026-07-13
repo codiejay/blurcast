@@ -1,36 +1,41 @@
-# Screenshots to capture before publishing
+# Screenshots
 
-The README links to two images that don't exist yet. Both are also what the Chrome Web
-Store listing will need, so it's worth shooting them properly once.
+`screenshot-picker.png` and `screenshot-popup.png` (both 1280×800) are what the README
+shows. They double as Chrome Web Store listing assets, which want exactly that size.
 
-## `docs/screenshot-picker.png`
+## What they are
 
-Blur mode on, hovering an element so the outline is visible, with the "Blur mode" pill in
-the top-right and at least one thing already blurred. Use a page that makes the value
-obvious at a glance — a dashboard with numbers, or an inbox with names.
+Real BlurCast UI — rendered from the actual `content.css` and `popup.css` — over a
+**fabricated** treasury dashboard ("Ledgerline"). Every company name, balance and
+transaction in them is invented.
 
-Don't use real customer data, even blurred. The blur is visual cover, not redaction: the
-content stays in the DOM, and a screenshot of a blurred region can still be un-blurred to
-a surprising degree. Use a demo account or dummy data.
+That's deliberate. The blur is visual cover, not redaction: the content stays in the DOM,
+and a blurred region in a published screenshot can be recovered to a surprising degree.
+So the demo page is fake, and no real data goes near a screenshot that ends up on a
+GitHub README or a store listing.
 
-## `docs/screenshot-popup.png`
+If you'd rather ship a genuine capture, take one of BlurCast running on a **demo account
+with dummy data** — never a real one.
 
-The popup open over a page, showing blur mode **on** so the toggle is in its accent state
-and the beacon is lit.
+## Regenerating them
 
-## Web Store assets (needed later, not for the GitHub release)
+They're rendered from a standalone HTML harness, not captured by hand, so they can be
+rebuilt whenever the UI changes:
 
-| Asset | Size | Notes |
+1. Build a demo page that links `content.css` and hard-codes the `blurcast-blurred`,
+   `blurcast-hover` and `blurcast-hud` classes onto the markup you want to show.
+2. Serve the folder (`python3 -m http.server`) and screenshot it with headless Chrome at
+   `--force-device-scale-factor=2 --window-size=1280,800`, then downscale to 1280×800 —
+   a 1× capture looks soft on the store.
+3. For the popup shot, render `popup.html` with the `chrome.*` APIs stubbed (it calls
+   `chrome.tabs`, `chrome.runtime` and `chrome.storage` on load and will throw
+   otherwise), then composite it into the top-right of the page shot.
+
+## Web Store assets still needed
+
+| Asset | Size | Status |
 | --- | --- | --- |
-| Store icon | 128×128 | Already have it: `icons/icon-128.png` |
-| Screenshots | 1280×800 or 640×400 | 1–5 of them; the first is the one people actually look at |
-| Small promo tile | 440×280 | Required |
-| Marquee promo tile | 1400×560 | Optional, only used if you're featured |
-
-`icons/icon-512.png` is in the repo as a source for building promo tiles.
-
-## Tips
-
-- Shoot at 2× (a Retina display, or Chrome DevTools device toolbar at DPR 2) and scale
-  down. A 1× screenshot of a 1280×800 frame looks soft on the store.
-- Use a light page. The blur tint and the dark pill both read better against one.
+| Store icon | 128×128 | ✅ `icons/icon-128.png` |
+| Screenshots | 1280×800 | ✅ the two above |
+| Small promo tile | 440×280 | ❌ required — build from `icons/icon-512.png` |
+| Marquee promo tile | 1400×560 | ❌ optional, only used if you get featured |

@@ -22,13 +22,23 @@ seconds, without editing anything or opening a second browser profile.
 Click the BlurCast icon and blur mode is on — no second button to press. Hover to see
 exactly what will be hidden, click to blur it, click again to bring it back.
 
-## Screenshots
+![BlurCast blurring account balances, counterparties and transaction amounts on a treasury dashboard](docs/screenshot-picker.png)
 
-> _Replace these before publishing — see [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md)._
+Account balances, counterparty names and transaction amounts — hidden. The category
+tags, the dates and the chart shape are all still there, so the page still makes sense
+to the people you're presenting to. The row under the cursor is highlighted: that's what
+the next click will blur.
 
-| Picker mode | Popup |
-| --- | --- |
-| ![Hovering an element with blur mode on](docs/screenshot-picker.png) | ![The BlurCast popup](docs/screenshot-popup.png) |
+<details>
+<summary><b>The popup</b></summary>
+
+![The BlurCast popup, showing the blur-strength slider and Clear all blurs](docs/screenshot-popup.png)
+
+Opening BlurCast turns blur mode on, so there's no toggle to hunt for — just the
+strength slider and a way to clear everything. <kbd>Esc</kbd> stops the picker and
+leaves your blurs in place.
+
+</details>
 
 ## Install
 
