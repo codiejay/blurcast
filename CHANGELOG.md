@@ -40,6 +40,11 @@ First public, open-source release.
 
 ### Changed
 
+- **Opening the popup turns blur mode on.** Clicking BlurCast and then clicking a second
+  button to say "yes, really" was a step for nothing — you opened the extension because
+  you want to blur something. The popup is now just the strength slider and Clear all;
+  <kbd>Esc</kbd> or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> stops the picker.
+  Activation is idempotent, so reopening the popup while it's running won't toggle it off.
 - **The pill moved from the bottom-right to the top-right**, out of the way of the page
   content people usually need to reach.
 - **New logo** — a frosted pane with redaction bars dissolving from sharp into blur.

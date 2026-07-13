@@ -16,11 +16,6 @@
         <span class="beacon" id="beacon" aria-hidden="true"></span>
       </header>
 
-      <button class="toggle" id="toggle" type="button" aria-pressed="false">
-        <span class="toggle__label" id="toggleLabel">Turn on blur mode</span>
-        <kbd class="toggle__key">⌥⇧B</kbd>
-      </button>
-
       <section class="field" id="strengthField">
         <div class="field__row">
           <label class="field__label" for="strength">Blur strength</label>
@@ -40,8 +35,13 @@
       <button class="ghost" id="clear" type="button">Clear all blurs</button>
 
       <footer class="foot">
-        Hover to preview the target, click to blur, click again to undo.
-        Blurs stay put when you turn the picker off.
+        <p class="foot__line">
+          Hover to preview the target, click to blur, click again to undo.
+        </p>
+        <p class="foot__line">
+          Press <kbd>Esc</kbd> or <kbd>⌥⇧B</kbd> on the page to stop picking.
+          Your blurs stay put.
+        </p>
       </footer>
     </main>
 

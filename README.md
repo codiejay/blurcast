@@ -19,8 +19,8 @@ is showing real revenue, and the test account you meant to use is not the one yo
 logged into. BlurCast lets you point at those things and hide them — in about three
 seconds, without editing anything or opening a second browser profile.
 
-Turn on blur mode, hover to see exactly what will be hidden, click to blur it. Click
-again to bring it back.
+Click the BlurCast icon and blur mode is on — no second button to press. Hover to see
+exactly what will be hidden, click to blur it, click again to bring it back.
 
 ## Screenshots
 
@@ -45,16 +45,16 @@ It works in any Chromium browser with Manifest V3 support — Chrome, Edge, Brav
 
 | Action | How |
 | --- | --- |
-| Toggle blur mode | Click the toolbar icon, or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> |
+| Start blurring | Click the toolbar icon. Opening BlurCast turns blur mode on — that's the whole gesture. |
 | Blur an element | Hover it (you'll see an outline), then click |
 | Unblur an element | Click it again |
-| Dismiss the "Blur mode" pill | Click its **×** — blur mode stays on |
 | Adjust blur strength | Drag the slider in the popup, 4px to 40px |
 | Remove every blur | **Clear all blurs** in the popup |
-| Exit blur mode | <kbd>Esc</kbd> |
+| Dismiss the "Blur mode" pill | Click its **×**. Blur mode stays on — you're only hiding the indicator, in case it's covering something. |
+| Stop picking | <kbd>Esc</kbd>, or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> |
 
-Blurs **stay applied when you turn the picker off**, which is the normal flow: blur
-what you need, exit the picker so your clicks work again, then present.
+Blurs **stay applied once you stop picking**, which is the normal flow: blur what you
+need, press <kbd>Esc</kbd> so your clicks reach the page again, then present.
 
 ## How it works
 

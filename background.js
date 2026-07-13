@@ -50,6 +50,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse({ active: activeTabs.has(tabId) });
       return true;
 
+    // Opening the popup switches blur mode on. Idempotent on purpose: reopening the
+    // popup while it's already running must not toggle it back off.
+    case "BLURCAST_ACTIVATE":
+      setActive(tabId, true);
+      sendResponse({ active: true });
+      return true;
+
+    // Still needed for Esc (sent by the content script) and the keyboard shortcut.
     case "BLURCAST_TOGGLE": {
       const next = !activeTabs.has(tabId);
       setActive(tabId, next);

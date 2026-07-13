@@ -98,69 +98,9 @@ body::before {
   50%      { opacity: 0.5; }
 }
 
-/* ─── Primary toggle ─────────────────────────────────────────────────────────── */
-
-.toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  padding: 11px 12px;
-
-  font: inherit;
-  font-weight: 550;
-  color: var(--fg);
-
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: background 140ms ease, border-color 140ms ease, transform 70ms ease;
-}
-
-.toggle:hover {
-  background: var(--surface-hi);
-  border-color: #2e3752;
-}
-
-.toggle:active {
-  transform: translateY(1px);
-}
-
-.toggle[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(79, 131, 255, 0.28);
-}
-
-.toggle[aria-pressed="true"]:hover {
-  background: var(--accent-hi);
-  border-color: var(--accent-hi);
-}
-
-.toggle__key {
-  flex: none;
-  padding: 3px 6px;
-  font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
-}
-
-.toggle[aria-pressed="true"] .toggle__key {
-  color: rgba(255, 255, 255, 0.82);
-  background: rgba(255, 255, 255, 0.14);
-  border-color: transparent;
-}
-
 /* ─── Strength ───────────────────────────────────────────────────────────────── */
 
 .field {
-  margin-top: 12px;
   padding: 11px 12px 13px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -274,6 +214,31 @@ body::before {
   line-height: 1.5;
   color: var(--muted);
   border-top: 1px solid var(--line);
+}
+
+.foot__line {
+  margin: 0;
+}
+
+.foot__line + .foot__line {
+  margin-top: 6px;
+}
+
+.foot kbd {
+  padding: 2px 5px;
+  font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #b9c2d6;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Nothing here works on a chrome:// page, so stop pretending it might. */
+.is-unsupported .field,
+.is-unsupported .ghost {
+  opacity: 0.4;
+  pointer-events: none;
 }
 
 button:focus-visible {
