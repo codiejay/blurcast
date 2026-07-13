@@ -1,0 +1,175 @@
+/* BlurCast — injected into every page, so every selector is prefixed and every
+   declaration is !important to survive whatever the host page throws at it. */
+
+/* ─── Picker mode ────────────────────────────────────────────────────────────── */
+
+html.blurcast-active,
+html.blurcast-active * {
+  cursor: crosshair !important;
+}
+
+html.blurcast-active #blurcast-hud,
+html.blurcast-active #blurcast-hud * {
+  cursor: default !important;
+}
+
+html.blurcast-active #blurcast-hud .blurcast-hud__close {
+  cursor: pointer !important;
+}
+
+/* ─── Hover target ───────────────────────────────────────────────────────────── */
+
+.blurcast-hover {
+  outline: 2px solid #4f83ff !important;
+  outline-offset: 2px !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 0 6px rgba(79, 131, 255, 0.16) !important;
+  transition: box-shadow 120ms ease, outline-color 120ms ease !important;
+}
+
+/* ─── Blurred content ────────────────────────────────────────────────────────── */
+
+.blurcast-blurred {
+  /* Overridable from the popup's strength slider, set on <html>. */
+  filter: blur(var(--blurcast-strength, 14px)) saturate(1.08) !important;
+  background-color: rgba(127, 140, 170, 0.14) !important;
+  border-radius: 8px !important;
+  transition: filter 160ms ease !important;
+  user-select: none !important;
+}
+
+.blurcast-blurred::selection,
+.blurcast-blurred *::selection {
+  background: transparent !important;
+}
+
+/* ─── HUD ────────────────────────────────────────────────────────────────────── */
+
+#blurcast-hud.blurcast-hud {
+  position: fixed !important;
+  top: 16px !important;
+  right: 16px !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 2147483647 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 8px 8px 8px 12px !important;
+  max-width: min(320px, calc(100vw - 32px)) !important;
+
+  font: 500 12px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif !important;
+  color: #f5f7fc !important;
+  text-align: left !important;
+  direction: ltr !important;
+
+  background: rgba(17, 22, 38, 0.86) !important;
+  backdrop-filter: blur(12px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 28px rgba(6, 10, 24, 0.35) !important;
+
+  /* The pill itself must never intercept the picker — only the close button does. */
+  pointer-events: none !important;
+
+  /* Visible is the resting state, and the animation only sweetens the entrance.
+     Basing this at opacity:0 and relying on `forwards` to reveal it means a page
+     that throttles or overrides animations leaves the pill permanently invisible —
+     the user would have no idea blur mode was on. */
+  opacity: 1 !important;
+  transform: none !important;
+  animation: blurcast-hud-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+@keyframes blurcast-hud-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+#blurcast-hud .blurcast-hud__dot {
+  flex: none !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #5b8cff !important;
+  box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.28) !important;
+  animation: blurcast-pulse 1.8s ease-in-out infinite !important;
+}
+
+@keyframes blurcast-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.7); }
+}
+
+#blurcast-hud .blurcast-hud__text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  min-width: 0 !important;
+}
+
+#blurcast-hud .blurcast-hud__label {
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.01em !important;
+  color: #f5f7fc !important;
+}
+
+#blurcast-hud .blurcast-hud__hint {
+  font-weight: 400 !important;
+  font-size: 11px !important;
+  color: rgba(226, 232, 245, 0.62) !important;
+  white-space: nowrap !important;
+}
+
+#blurcast-hud .blurcast-hud__close {
+  flex: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+
+  font: 400 16px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important;
+  color: rgba(226, 232, 245, 0.66) !important;
+
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+
+  /* Re-enable hit-testing that the parent turned off. */
+  pointer-events: auto !important;
+  transition: background 120ms ease, color 120ms ease !important;
+}
+
+#blurcast-hud .blurcast-hud__close:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+#blurcast-hud .blurcast-hud__close:focus-visible {
+  outline: 2px solid #5b8cff !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #blurcast-hud.blurcast-hud {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  #blurcast-hud .blurcast-hud__dot {
+    animation: none !important;
+  }
+  .blurcast-blurred {
+    transition: none !important;
+  }
+}

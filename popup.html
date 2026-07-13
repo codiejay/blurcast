@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>BlurCast</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="head">
+        <img class="mark" src="icons/icon-48.png" alt="" width="28" height="28" />
+        <div class="head__text">
+          <h1 class="name">BlurCast</h1>
+          <p class="status" id="status">Blur mode is off</p>
+        </div>
+        <span class="beacon" id="beacon" aria-hidden="true"></span>
+      </header>
+
+      <button class="toggle" id="toggle" type="button" aria-pressed="false">
+        <span class="toggle__label" id="toggleLabel">Turn on blur mode</span>
+        <kbd class="toggle__key">⌥⇧B</kbd>
+      </button>
+
+      <section class="field" id="strengthField">
+        <div class="field__row">
+          <label class="field__label" for="strength">Blur strength</label>
+          <output class="field__value" id="strengthValue" for="strength">14px</output>
+        </div>
+        <input
+          class="slider"
+          id="strength"
+          type="range"
+          min="4"
+          max="40"
+          step="1"
+          value="14"
+        />
+      </section>
+
+      <button class="ghost" id="clear" type="button">Clear all blurs</button>
+
+      <footer class="foot">
+        Hover to preview the target, click to blur, click again to undo.
+        Blurs stay put when you turn the picker off.
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

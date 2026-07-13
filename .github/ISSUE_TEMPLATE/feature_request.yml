@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest something BlurCast should do
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's the problem?
+      description: Describe the situation you're in, not the solution you have in mind. "I share my screen daily and have to re-blur the same sidebar every time" beats "add a save button".
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like BlurCast to do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried instead?
+      description: Other extensions, a second browser profile, editing the page by hand.
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      description: BlurCast is intentionally small — no dependencies, no build step, no accounts, no network.
+      options:
+        - label: I've read the "Known limitations" section of the README and this isn't one of them.
+          required: true

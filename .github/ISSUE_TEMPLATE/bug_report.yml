@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in BlurCast doesn't work
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Almost every extension bug is site-specific, so the site it happened on is the
+        single most useful thing you can give us.
+
+  - type: input
+    id: site
+    attributes:
+      label: Which site did this happen on?
+      description: A URL, or a description if you can't share it. "A React admin dashboard behind a login" is still useful.
+      placeholder: https://mail.google.com
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you get instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the site
+        2. Turn on blur mode
+        3. Click the sidebar
+        4. The blur disappears after a second
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: Open DevTools (F12) → Console. Paste anything mentioning BlurCast. Leave blank if there's nothing.
+      render: text
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 140 on macOS 15
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: BlurCast version
+      description: Shown on the card at chrome://extensions
+      placeholder: 0.2.0
+    validations:
+      required: true

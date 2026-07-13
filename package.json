@@ -1,0 +1,30 @@
+{
+  "name": "blurcast",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Chrome extension that blurs anything on a page with a click. Built for screen shares, demos and recordings.",
+  "homepage": "https://github.com/jamesakpan/blurcast",
+  "bugs": "https://github.com/jamesakpan/blurcast/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jamesakpan/blurcast.git"
+  },
+  "license": "MIT",
+  "author": "James Akpan",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "keywords": [
+    "chrome-extension",
+    "privacy",
+    "blur",
+    "screen-share",
+    "screencast",
+    "manifest-v3"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

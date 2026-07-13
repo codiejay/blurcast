@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Validate and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # No dependencies to install — BlurCast ships none, and the tooling is
+      # deliberately limited to Node's standard library.
+      - name: Validate manifest, icons, permissions and syntax
+        run: npm run check
+
+      - name: Build the extension package
+        run: npm run build
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: blurcast-unpacked
+          path: dist/*.zip
+          if-no-files-found: error

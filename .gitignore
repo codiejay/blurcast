@@ -1,0 +1,23 @@
+# Build output
+dist/
+*.zip
+
+# Dependencies (BlurCast ships none — this is a guard, not a promise of any)
+node_modules/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+*.log
+
+# Never commit signing keys — a leaked .pem lets anyone publish as you
+*.pem
+key.pem
